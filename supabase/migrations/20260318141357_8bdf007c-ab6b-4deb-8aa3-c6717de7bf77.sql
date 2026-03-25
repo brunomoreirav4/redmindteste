@@ -1,0 +1,1 @@
+ALTER TABLE public.transcription_chunks ADD COLUMN embedding text;

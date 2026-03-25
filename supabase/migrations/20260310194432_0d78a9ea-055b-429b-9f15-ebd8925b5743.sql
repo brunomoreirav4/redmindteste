@@ -1,0 +1,1 @@
+DROP FUNCTION IF EXISTS public.admin_reset_password(uuid, text);

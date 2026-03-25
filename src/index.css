@@ -1,0 +1,335 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════
+   RedMind Premium Design System — Apple HIG Level
+   ═══════════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 4%;
+
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+
+    --primary: 0 84% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 4%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 46%;
+
+    --accent: 0 84% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 93%;
+    --input: 0 0% 93%;
+    --ring: 0 84% 50%;
+
+    --radius: 1rem;
+
+    --v4-red-primary: 0 84% 50%;
+    --v4-red-secondary: 0 78% 35%;
+    --v4-red-tertiary: 0 86% 26%;
+    --v4-red-dark: 0 84% 13%;
+    --v4-gray-light: 0 0% 70%;
+
+    --gradient-v4: linear-gradient(135deg, hsl(var(--primary)), hsl(0 78% 35%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(0 0% 97%));
+
+    --bento: 0 0% 97%;
+    --bento-border: 0 0% 0% / 0.06;
+
+    --shadow-v4: 0 20px 60px -15px hsl(var(--primary) / 0.2);
+    --shadow-card: 0 0 0 1px hsl(0 0% 0% / 0.03), 0 1px 2px hsl(0 0% 0% / 0.04);
+    --shadow-card-hover: 0 0 0 1px hsl(0 0% 0% / 0.04), 0 8px 24px -4px hsl(0 0% 0% / 0.08);
+    --shadow-glass: 0 8px 32px hsl(0 0% 0% / 0.06);
+    --shadow-elevated: 0 24px 48px -12px hsl(0 0% 0% / 0.12);
+
+    --glass-bg: hsl(0 0% 100% / 0.65);
+    --glass-border: hsl(0 0% 100% / 0.6);
+    --glass-blur: 24px;
+    --glass-saturate: 180%;
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+
+    --sidebar-background: 0 0% 99%;
+    --sidebar-foreground: 0 0% 4%;
+    --sidebar-primary: 0 84% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 96%;
+    --sidebar-accent-foreground: 0 0% 4%;
+    --sidebar-border: 0 0% 0% / 0.06;
+    --sidebar-ring: 0 84% 50%;
+  }
+
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 93%;
+
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 93%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 93%;
+
+    --primary: 0 84% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 93%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 50%;
+
+    --accent: 0 84% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 13%;
+    --input: 0 0% 13%;
+    --ring: 0 84% 50%;
+
+    --radius: 1rem;
+
+    --v4-red-primary: 0 84% 50%;
+    --v4-red-secondary: 0 78% 35%;
+    --v4-red-tertiary: 0 86% 26%;
+    --v4-red-dark: 0 84% 13%;
+    --v4-gray-light: 0 0% 70%;
+
+    --gradient-v4: linear-gradient(135deg, hsl(var(--primary)), hsl(0 78% 35%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 6%), hsl(0 0% 4%));
+
+    --bento: 0 0% 9%;
+    --bento-border: 0 0% 100% / 0.06;
+
+    --shadow-v4: 0 20px 60px -15px hsl(var(--primary) / 0.25);
+    --shadow-card: 0 0 0 1px hsl(0 0% 100% / 0.04);
+    --shadow-card-hover: 0 0 0 1px hsl(0 0% 100% / 0.06), 0 8px 24px -4px hsl(0 0% 0% / 0.3);
+    --shadow-glass: 0 8px 32px hsl(0 0% 0% / 0.4);
+    --shadow-elevated: 0 24px 48px -12px hsl(0 0% 0% / 0.5);
+
+    --glass-bg: hsl(0 0% 6% / 0.65);
+    --glass-border: hsl(0 0% 100% / 0.06);
+    --glass-blur: 24px;
+    --glass-saturate: 180%;
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+
+    --sidebar-background: 0 0% 3%;
+    --sidebar-foreground: 0 0% 93%;
+    --sidebar-primary: 0 84% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 0 0% 93%;
+    --sidebar-border: 0 0% 100% / 0.06;
+    --sidebar-ring: 0 84% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+    font-size: 15px;
+    letter-spacing: -0.011em;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+  }
+}
+
+/* ─── Glassmorphism Sidebar (macOS style) ─── */
+@layer components {
+  .sidebar-glass {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  }
+}
+
+/* Override shadcn sidebar for floating glass variant */
+[data-variant="floating"] [data-sidebar="sidebar"] {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-left: none !important;
+  border-radius: 0 1.25rem 1.25rem 0 !important;
+  box-shadow: var(--shadow-glass) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* ─── Bento Box Cards ─── */
+@layer components {
+  .bento-card {
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-card);
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    will-change: transform, box-shadow;
+  }
+
+  .bento-card:hover {
+    transform: translateY(-3px) scale(1.012);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+/* ─── Squircle-inspired smooth corners ─── */
+@layer utilities {
+  .squircle-sm { border-radius: 0.875rem; }
+  .squircle { border-radius: 1.25rem; }
+  .squircle-lg { border-radius: 1.5rem; }
+  .squircle-xl { border-radius: 1.75rem; }
+
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border: 1px solid var(--glass-border);
+  }
+
+  .press-effect {
+    transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .press-effect:active {
+    transform: scale(0.975);
+  }
+
+  .hover-lift {
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+/* ─── Premium scrollbar ─── */
+@layer base {
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.15);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.3);
+  }
+}
+
+/* ─── TipTap styles ─── */
+@layer base {
+  .tiptap ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin: 0.5rem 0;
+  }
+  .tiptap ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+    margin: 0.5rem 0;
+  }
+  .tiptap li {
+    margin: 0.25rem 0;
+  }
+  .tiptap blockquote {
+    border-left: 2px solid hsl(var(--border));
+    padding-left: 1rem;
+    color: hsl(var(--muted-foreground));
+    margin: 0.75rem 0;
+  }
+}
+
+/* ─── Premium keyframe animations ─── */
+@keyframes premium-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes premium-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes premium-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   Kanban Premium Scrollbar — macOS Style
+   ═══════════════════════════════════════════════ */
+
+.kanban-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.kanban-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kanban-scroll::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--muted-foreground) / 0.15);
+  border-radius: 10px;
+  transition: background-color 0.2s;
+}
+
+.kanban-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--muted-foreground) / 0.3);
+}
+
+/* Firefox */
+.kanban-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.15) transparent;
+}

@@ -1,0 +1,1 @@
+ALTER TABLE public.social_media_insights DROP CONSTRAINT IF EXISTS social_media_insights_format_check;

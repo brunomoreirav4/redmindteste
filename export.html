@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Client View Master - Sistema de Gestão</title>
+    <meta name="description" content="Sistema completo de gestão de clientes, cursos e projetos" />
+    
+    <!-- React e ReactDOM via CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --background: 0 0% 100%;
+            --foreground: 222.2 84% 4.9%;
+            --card: 0 0% 100%;
+            --card-foreground: 222.2 84% 4.9%;
+            --popover: 0 0% 100%;
+            --popover-foreground: 222.2 84% 4.9%;
+            --primary: 221.2 83.2% 53.3%;
+            --primary-foreground: 210 40% 98%;
+            --secondary: 210 40% 96.1%;
+            --secondary-foreground: 222.2 47.4% 11.2%;
+            --muted: 210 40% 96.1%;
+            --muted-foreground: 215.4 16.3% 46.9%;
+            --accent: 210 40% 96.1%;
+            --accent-foreground: 222.2 47.4% 11.2%;
+            --destructive: 0 84.2% 60.2%;
+            --destructive-foreground: 210 40% 98%;
+            --border: 214.3 31.8% 91.4%;
+            --input: 214.3 31.8% 91.4%;
+            --ring: 221.2 83.2% 53.3%;
+            --radius: 0.5rem;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: hsl(var(--background));
+            color: hsl(var(--foreground));
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .header {
+            background: hsl(var(--primary));
+            color: hsl(var(--primary-foreground));
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: var(--radius);
+        }
+        
+        .card {
+            background: hsl(var(--card));
+            border: 1px solid hsl(var(--border));
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: hsl(var(--primary));
+            color: hsl(var(--primary-foreground));
+        }
+        
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        // Configuração do Supabase
+        const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'YOUR_SUPABASE_URL';
+        const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'YOUR_SUPABASE_KEY';
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+        
+        function App() {
+            const [activeTab, setActiveTab] = useState('home');
+            const [courses, setCourses] = useState([]);
+            const [loading, setLoading] = useState(true);
+            
+            useEffect(() => {
+                loadCourses();
+            }, []);
+            
+            async function loadCourses() {
+                try {
+                    const { data, error } = await supabase
+                        .from('courses')
+                        .select('*')
+                        .eq('is_active', true)
+                        .order('created_at', { ascending: false });
+                    
+                    if (error) throw error;
+                    setCourses(data || []);
+                } catch (error) {
+                    console.error('Erro ao carregar cursos:', error);
+                } finally {
+                    setLoading(false);
+                }
+            }
+            
+            return (
+                <div>
+                    <header className="header">
+                        <div className="container">
+                            <h1 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>
+                                Client View Master
+                            </h1>
+                            <p style={{ opacity: 0.9 }}>
+                                Sistema de Gestão Completo
+                            </p>
+                        </div>
+                    </header>
+                    
+                    <main className="container">
+                        <nav style={{ marginBottom: '2rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                            <button 
+                                className={`btn ${activeTab === 'home' ? 'btn-primary' : ''}`}
+                                onClick={() => setActiveTab('home')}
+                            >
+                                Início
+                            </button>
+                            <button 
+                                className={`btn ${activeTab === 'courses' ? 'btn-primary' : ''}`}
+                                onClick={() => setActiveTab('courses')}
+                            >
+                                Cursos
+                            </button>
+                            <button 
+                                className={`btn ${activeTab === 'clients' ? 'btn-primary' : ''}`}
+                                onClick={() => setActiveTab('clients')}
+                            >
+                                Clientes
+                            </button>
+                            <button 
+                                className={`btn ${activeTab === 'leads' ? 'btn-primary' : ''}`}
+                                onClick={() => setActiveTab('leads')}
+                            >
+                                Leads
+                            </button>
+                        </nav>
+                        
+                        {activeTab === 'home' && (
+                            <div>
+                                <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '1rem' }}>
+                                    Bem-vindo ao Client View Master
+                                </h2>
+                                <div className="grid">
+                                    <div className="card">
+                                        <h3 style={{ fontWeight: 'bold', marginBottom: '0.5rem' }}>Gestão de Cursos</h3>
+                                        <p>Crie e gerencie cursos, módulos e aulas</p>
+                                    </div>
+                                    <div className="card">
+                                        <h3 style={{ fontWeight: 'bold', marginBottom: '0.5rem' }}>Gestão de Clientes</h3>
+                                        <p>Organize e acompanhe seus clientes</p>
+                                    </div>
+                                    <div className="card">
+                                        <h3 style={{ fontWeight: 'bold', marginBottom: '0.5rem' }}>Leads e Vendas</h3>
+                                        <p>Gerencie leads e acompanhe vendas</p>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                        
+                        {activeTab === 'courses' && (
+                            <div>
+                                <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '1rem' }}>
+                                    Cursos Disponíveis
+                                </h2>
+                                {loading ? (
+                                    <p>Carregando cursos...</p>
+                                ) : courses.length > 0 ? (
+                                    <div className="grid">
+                                        {courses.map(course => (
+                                            <div key={course.id} className="card">
+                                                <h3 style={{ fontWeight: 'bold', marginBottom: '0.5rem' }}>
+                                                    {course.title}
+                                                </h3>
+                                                <p style={{ marginBottom: '0.5rem', color: 'hsl(var(--muted-foreground))' }}>
+                                                    {course.description}
+                                                </p>
+                                                {course.instructor && (
+                                                    <p style={{ fontSize: '0.875rem' }}>
+                                                        Instrutor: {course.instructor}
+                                                    </p>
+                                                )}
+                                                {course.duration && (
+                                                    <p style={{ fontSize: '0.875rem' }}>
+                                                        Duração: {course.duration}
+                                                    </p>
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <p>Nenhum curso disponível no momento.</p>
+                                )}
+                            </div>
+                        )}
+                        
+                        {activeTab === 'clients' && (
+                            <div className="card">
+                                <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '1rem' }}>
+                                    Gestão de Clientes
+                                </h2>
+                                <p>Configure suas credenciais do Supabase para acessar esta funcionalidade.</p>
+                            </div>
+                        )}
+                        
+                        {activeTab === 'leads' && (
+                            <div className="card">
+                                <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '1rem' }}>
+                                    Gestão de Leads
+                                </h2>
+                                <p>Configure suas credenciais do Supabase para acessar esta funcionalidade.</p>
+                            </div>
+                        )}
+                    </main>
+                    
+                    <footer style={{ 
+                        textAlign: 'center', 
+                        padding: '2rem', 
+                        marginTop: '4rem',
+                        borderTop: '1px solid hsl(var(--border))'
+                    }}>
+                        <p style={{ color: 'hsl(var(--muted-foreground))' }}>
+                            Client View Master - Sistema de Gestão © 2024
+                        </p>
+                    </footer>
+                </div>
+            );
+        }
+        
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+ALTER TABLE public.google_ads_insights DROP COLUMN IF EXISTS updated_at;

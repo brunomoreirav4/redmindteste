@@ -1,0 +1,1 @@
+ALTER TABLE public.sales ADD COLUMN duracao_contrato text DEFAULT NULL;
